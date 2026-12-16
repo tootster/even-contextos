@@ -3,6 +3,7 @@
 **Ambient Context-Aware Operating Layer, Native Even OS 2.5.0+ Dashboard Widget & Universal Feed Hub for Even Realities G2 Smart Glasses + Even R1 Ring**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-00C848.svg)](LICENSE)
+[![PRs & Agents Welcome](https://img.shields.io/badge/PRs_%26_Agents-Welcome-00FF5A?labelColor=070a08)](CONTRIBUTING.md)
 [![Even Hub SDK](https://img.shields.io/badge/Even_Hub_SDK-0.0.16-00FF5A?labelColor=070a08)](packages/g2-hud-plugin/app.json)
 [![Even OS](https://img.shields.io/badge/Even_OS-2.5.0%2B_Widget-00FF5A?labelColor=070a08)](packages/g2-hud-plugin/public/widget/manifest.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6.svg)](tsconfig.base.json)
@@ -193,8 +194,26 @@ Read the complete developer reference in **[`docs/INTEGRATION_SPEC.md`](docs/INT
 
 ---
 
+## PRs & Coding Agents Very Welcome
+
+**We actively want your PRs — human-written or agent-built.** Point Claude Code, Codex, T3 Code, Cursor, OpenCode, or Antigravity straight at this repo and build whatever context card, feed adapter, webhook integration, or HUD tweak you want. We review fast and love shipping community features.
+
+### The One Golden Rule: Make It Configurable
+Don't like how a screen, card priority, widget layout, or feed behaves? **Change it behind a clean config option or toggle** (in Relay settings / `/connect` / plugin settings) so the original default functionality stays intact for everyone else — then open a PR and boom, your feature is in!
+
+- **Agents:** Start with **[`AGENTS.md`](AGENTS.md)** for the exact repo map, Even G2 hardware invariants, and verification gate.
+- **Contributors:** See **[`CONTRIBUTING.md`](CONTRIBUTING.md)** for fast recipes (adding cards, feed adapters, webhooks, and config-gated features).
+- **Verify in one command before opening a PR:**
+  ```bash
+  npm run build && npx vitest run
+  ```
+
+---
+
 ## Documentation
 
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — How to submit PRs, add cards/feeds/webhooks, and ship config-gated features
+- [`AGENTS.md`](AGENTS.md) — Architecture map, Even G2 hardware invariants, and eval gate instructions for AI coding agents
 - [`docs/SELF_HOSTING.md`](docs/SELF_HOSTING.md) — Step-by-step Relay setup (Tailscale Funnel / Caddy / Nginx), `/connect` portal, and public vs. `--personal` `.ehpk` packaging
 - [`docs/INTEGRATION_SPEC.md`](docs/INTEGRATION_SPEC.md) — Developer API contract for `t3-g2`, Even Hub apps, Home Assistant, n8n, and custom webhooks
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Six-layer behavioral pipeline, iOS 26 coexistence design, and eval-driven tuning report
