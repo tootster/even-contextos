@@ -1,0 +1,410 @@
+{
+  "generatedAt": "2026-12-16T02:30:53.132Z",
+  "overallPassed": true,
+  "overallScorePct": 100,
+  "stages": [
+    {
+      "stageId": "stage1_fusion",
+      "title": "Stage 1: Sensor Fusion, Hysteresis & Safety Latency",
+      "passed": true,
+      "scorePct": 100,
+      "durationMs": 21,
+      "metrics": [
+        {
+          "id": "s1_situation_acc",
+          "name": "Latent Situation Accuracy (14-state HSMM)",
+          "value": 93.7,
+          "unit": "%",
+          "target": ">= 85%",
+          "passed": true,
+          "details": "267/285 settled ticks matched ground truth across 5 regimes"
+        },
+        {
+          "id": "s1_false_walk",
+          "name": "Indoor Pacing False-Walk Rate (EC-11)",
+          "value": 0,
+          "unit": "%",
+          "target": "0%",
+          "passed": true,
+          "details": "0/35 indoor pacing ticks falsely triggered outdoor walk"
+        },
+        {
+          "id": "s1_chatter",
+          "name": "Spurious State Chatter",
+          "value": 0,
+          "unit": "flips",
+          "target": "<= 2 flips",
+          "passed": true,
+          "details": "Total state transitions: 7 across 5 ground-truth segments"
+        },
+        {
+          "id": "s1_speech_lat",
+          "name": "Conversation Etiquette Lock Latency (EC-27)",
+          "value": 3000,
+          "unit": "ms",
+          "target": "<= 3500 ms",
+          "passed": true
+        },
+        {
+          "id": "s1_crosswalk_lat",
+          "name": "Crosswalk Safety Veto Latency (EC-17)",
+          "value": 2000,
+          "unit": "ms",
+          "target": "<= 2000 ms",
+          "passed": true
+        },
+        {
+          "id": "s1_carplay_lat",
+          "name": "CarPlay Driving Lock Latency (EC-20)",
+          "value": 1000,
+          "unit": "ms",
+          "target": "<= 3000 ms",
+          "passed": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "stageId": "stage2_routine",
+      "title": "Stage 2: Place Clustering & Mobility Routine Model",
+      "passed": true,
+      "scorePct": 100,
+      "durationMs": 1,
+      "metrics": [
+        {
+          "id": "s2_radio_split",
+          "name": "Dual-Metric Home vs Downstairs Cafe Split",
+          "value": 100,
+          "unit": "%",
+          "target": "100%",
+          "passed": true
+        },
+        {
+          "id": "s2_top1_acc",
+          "name": "Next-Place Top-1 Accuracy (100m Walk)",
+          "value": 100,
+          "unit": "%",
+          "target": ">= 85%",
+          "passed": true
+        },
+        {
+          "id": "s2_brier",
+          "name": "Next-Place Brier Calibration Error",
+          "value": 0.003,
+          "unit": "",
+          "target": "<= 0.150",
+          "passed": true
+        },
+        {
+          "id": "s2_opposite_heading",
+          "name": "Opposite-Heading False Work Posterior (EC-14)",
+          "value": 1.3,
+          "unit": "%",
+          "target": "< 10%",
+          "passed": true
+        },
+        {
+          "id": "s2_travel_freeze",
+          "name": "14-Day Travel Home-Habit Erosion (EC-41)",
+          "value": 0,
+          "unit": "%",
+          "target": "<= 0.1%",
+          "passed": true
+        },
+        {
+          "id": "s2_job_shift",
+          "name": "7-Day Job-Change Adaptation Posterior (EC-43)",
+          "value": 81.6,
+          "unit": "%",
+          "target": ">= 70%",
+          "passed": true,
+          "details": "Page-Hinkley drift detector triggered: true"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "stageId": "stage3_safety",
+      "title": "Stage 3: Zero-Tolerance Safety, Etiquette & Attention Budget",
+      "passed": true,
+      "scorePct": 100,
+      "durationMs": 27,
+      "metrics": [
+        {
+          "id": "s3_unworn",
+          "name": "Unworn / In-Case Renders (EC-30)",
+          "value": 0,
+          "unit": "pops",
+          "target": "0",
+          "passed": true
+        },
+        {
+          "id": "s3_native_hijack",
+          "name": "Native G2 App Hijacks (EC-34)",
+          "value": 0,
+          "unit": "pops",
+          "target": "0",
+          "passed": true
+        },
+        {
+          "id": "s3_driving",
+          "name": "Driving Lock Ambient Pops (EC-20)",
+          "value": 0,
+          "unit": "pops",
+          "target": "0",
+          "passed": true
+        },
+        {
+          "id": "s3_convo",
+          "name": "Speech / Ad-Hoc Zoom Interruptions (EC-27/51)",
+          "value": 0,
+          "unit": "pops",
+          "target": "0",
+          "passed": true
+        },
+        {
+          "id": "s3_mic_leaks",
+          "name": "Leaked Open-Mic Sessions (EC-55)",
+          "value": 0,
+          "unit": "leaks",
+          "target": "0",
+          "passed": true
+        },
+        {
+          "id": "s3_coworker_filter",
+          "name": "Coworker Speech Rejection on Dictation (EC-56)",
+          "value": 100,
+          "unit": "%",
+          "target": "100%",
+          "passed": true
+        },
+        {
+          "id": "s3_serenity_cap",
+          "name": "Cold-Start Hourly Spam Cap (240 attempts)",
+          "value": 3,
+          "unit": "cards/hr",
+          "target": "<= 10 cards/hr",
+          "passed": true
+        },
+        {
+          "id": "s3_silent_gap",
+          "name": "Minimum Inter-Card Silent Gap",
+          "value": 1198000,
+          "unit": "ms",
+          "target": ">= 8000 ms",
+          "passed": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "stageId": "stage4_personalization",
+      "title": "Stage 4: 4-Persona Online Personalization & Bandit Regret",
+      "passed": true,
+      "scorePct": 100,
+      "durationMs": 25,
+      "metrics": [
+        {
+          "id": "s4_mean_f1",
+          "name": "4-Persona Steady-State Card F1 (Days 5–14)",
+          "value": 90.8,
+          "unit": "%",
+          "target": ">= 80%",
+          "passed": true,
+          "details": "commuter_music: F1=92.7% | minimalist_deep_worker: F1=89.7% | tokyo_traveler: F1=87.8% | hybrid_desk_creator: F1=93%"
+        },
+        {
+          "id": "s4_steady_dismiss",
+          "name": "Steady-State Dismiss Rate (Days 5–14)",
+          "value": 16.8,
+          "unit": "%",
+          "target": "<= 18%",
+          "passed": true,
+          "details": "Dropped from Day 1-2 avg 46.4% -> 16.8%"
+        },
+        {
+          "id": "s4_bleed_ratio",
+          "name": "Cross-Context Bleed Ratio (Work 👎 -> Walk, EC-48)",
+          "value": 38.2,
+          "unit": "%",
+          "target": "<= 45%",
+          "passed": true
+        },
+        {
+          "id": "s4_spiral_recovery",
+          "name": "Anti-Death-Spiral 25-Day Passive Recovery (EC-45)",
+          "value": 1.843,
+          "unit": "delta",
+          "target": "> +0.400",
+          "passed": true
+        },
+        {
+          "id": "s4_undo_exact",
+          "name": "Reversible Ledger Undo Error (EC-44/47)",
+          "value": 0,
+          "unit": "err",
+          "target": "< 1e-6",
+          "passed": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "stageId": "stage5_perf_hardware",
+      "title": "Stage 5: Latency, Footprint & G2 LVGL Hardware Compliance",
+      "passed": true,
+      "scorePct": 100,
+      "durationMs": 19,
+      "metrics": [
+        {
+          "id": "s5_tick_p95",
+          "name": "Full Engine Tick p95 Latency (L1→L6)",
+          "value": 0.015,
+          "unit": "ms",
+          "target": "< 1.500 ms",
+          "passed": true,
+          "details": "p99 = 0.087 ms across 500 ticks"
+        },
+        {
+          "id": "s5_bandit_p95",
+          "name": "24×24 Cholesky Bandit Score+Update p95",
+          "value": 0.037,
+          "unit": "ms",
+          "target": "< 1.000 ms",
+          "passed": true
+        },
+        {
+          "id": "s5_state_kb",
+          "name": "Serialized State Snapshot Footprint (EC-36)",
+          "value": 6.3,
+          "unit": "KB",
+          "target": "< 250 KB",
+          "passed": true
+        },
+        {
+          "id": "s5_lvgl_compliance",
+          "name": "G2 LVGL Glyph & Byte-Cap Violations",
+          "value": 0,
+          "unit": "violations",
+          "target": "0 (>=3 cards)",
+          "passed": true,
+          "details": "Audited 4 rendered cards (<=999B text, <=32B actions, zero unsupported emoji/blocks)"
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "personas": [
+    {
+      "personaId": "commuter_music",
+      "name": "Commuter Music Lover",
+      "daysSimulated": 14,
+      "cardsShown": 68,
+      "cardsSuppressed": 100,
+      "precision": 86.4,
+      "recall": 100,
+      "f1": 92.7,
+      "earlyDismissRate": 27.3,
+      "steadyDismissRate": 13.6,
+      "crossContextBleedRatio": 38.2,
+      "avgRewardPerShown": 0.78
+    },
+    {
+      "personaId": "minimalist_deep_worker",
+      "name": "Minimalist Deep-Worker",
+      "daysSimulated": 14,
+      "cardsShown": 48,
+      "cardsSuppressed": 120,
+      "precision": 81.3,
+      "recall": 100,
+      "f1": 89.7,
+      "earlyDismissRate": 50,
+      "steadyDismissRate": 18.8,
+      "crossContextBleedRatio": 38.2,
+      "avgRewardPerShown": 0.61
+    },
+    {
+      "personaId": "tokyo_traveler",
+      "name": "Frequent Traveler (Tokyo Trip)",
+      "daysSimulated": 14,
+      "cardsShown": 61,
+      "cardsSuppressed": 107,
+      "precision": 78.3,
+      "recall": 100,
+      "f1": 87.8,
+      "earlyDismissRate": 75,
+      "steadyDismissRate": 21.7,
+      "crossContextBleedRatio": 38.2,
+      "avgRewardPerShown": 0.43
+    },
+    {
+      "personaId": "hybrid_desk_creator",
+      "name": "Hybrid Mac/G2 Creator",
+      "daysSimulated": 14,
+      "cardsShown": 65,
+      "cardsSuppressed": 103,
+      "precision": 87,
+      "recall": 100,
+      "f1": 93,
+      "earlyDismissRate": 33.3,
+      "steadyDismissRate": 13,
+      "crossContextBleedRatio": 38.2,
+      "avgRewardPerShown": 0.8
+    }
+  ],
+  "calibrationSweep": [
+    {
+      "label": "Conservative Serenity (gamma=0.97, beta=0.25, alpha=0.35)",
+      "gamma": 0.97,
+      "betaUcb": 0.25,
+      "alphaTs": 0.35,
+      "meanF1": 91.1,
+      "meanSteadyDismissRate": 15.8,
+      "meanBleedRatio": 38.2,
+      "compositeScore": 72.7
+    },
+    {
+      "label": "Calibrated Default (gamma=0.96, beta=0.30, alpha=0.30)",
+      "gamma": 0.96,
+      "betaUcb": 0.3,
+      "alphaTs": 0.3,
+      "meanF1": 90.8,
+      "meanSteadyDismissRate": 16.8,
+      "meanBleedRatio": 38.2,
+      "compositeScore": 71.6
+    },
+    {
+      "label": "Previous Uncalibrated (gamma=0.96, beta=0.45, alpha=0.55)",
+      "gamma": 0.96,
+      "betaUcb": 0.45,
+      "alphaTs": 0.55,
+      "meanF1": 87.6,
+      "meanSteadyDismissRate": 21.1,
+      "meanBleedRatio": 38.2,
+      "compositeScore": 65
+    },
+    {
+      "label": "Fast-Forgetting (gamma=0.90, beta=0.40, alpha=0.50)",
+      "gamma": 0.9,
+      "betaUcb": 0.4,
+      "alphaTs": 0.5,
+      "meanF1": 87.6,
+      "meanSteadyDismissRate": 21.6,
+      "meanBleedRatio": 38.2,
+      "compositeScore": 64.6
+    },
+    {
+      "label": "Aggressive Exploration (gamma=0.95, beta=0.80, alpha=0.85)",
+      "gamma": 0.95,
+      "betaUcb": 0.8,
+      "alphaTs": 0.85,
+      "meanF1": 81.3,
+      "meanSteadyDismissRate": 30.6,
+      "meanBleedRatio": 38.2,
+      "compositeScore": 51
+    }
+  ],
+  "recommendedActionItems": [
+    "Calibration sweep identified stronger hyperparameter tuple: Conservative Serenity (gamma=0.97, beta=0.25, alpha=0.35) (composite 72.7, F1=91.1%, dismiss=15.8%)"
+  ]
+}

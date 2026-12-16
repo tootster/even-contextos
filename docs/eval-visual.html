@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Even ContextOS — Eval Progression & G2 HUD Preview</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pill {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--secondary);
+    color: var(--success, #22c55e);
+    border: 1px solid var(--border);
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .kpi {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 12px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, monospace);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .kpi-sub {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    color: var(--success, #22c55e);
+    margin-top: 2px;
+  }
+  /* Stage comparison bars */
+  .stage-row {
+    display: grid;
+    grid-template-columns: 158px 1fr 78px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .stage-row:last-child { margin-bottom: 0; }
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bar-track {
+    height: 8px;
+    background: var(--secondary);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill-base {
+    height: 100%;
+    background: var(--chart-3, #94a3b8);
+    opacity: 0.55;
+    border-radius: 4px;
+  }
+  .bar-fill-tuned {
+    height: 100%;
+    background: var(--chart-1, #22c55e);
+    border-radius: 4px;
+  }
+  .stage-delta {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    text-align: right;
+    color: var(--foreground);
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  /* Authentic 576x288 G2 Optical Micro-LED Lens Preview */
+  .g2-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .g2-lens {
+    background: radial-gradient(ellipse at 50% 60%, #071911 0%, #030806 85%);
+    border: 1px solid #163d2b;
+    border-radius: 10px;
+    padding: 12px;
+    height: 154px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    position: relative;
+    overflow: hidden;
+  }
+  .g2-tag {
+    font-size: 10px;
+    color: rgba(88, 255, 160, 0.55);
+    display: flex;
+    justify-content: space-between;
+  }
+  .g2-hud-box {
+    border: 1px solid rgba(74, 255, 152, 0.52);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: rgba(16, 60, 36, 0.18);
+    box-shadow: 0 0 14px rgba(56, 255, 140, 0.16);
+  }
+  .g2-eyebrow {
+    font-size: 10px;
+    color: rgba(102, 255, 168, 0.62);
+    letter-spacing: 0.05em;
+  }
+  .g2-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #7dffb3;
+    text-shadow: 0 0 8px rgba(84, 255, 152, 0.5);
+    margin: 2px 0;
+  }
+  .g2-detail {
+    font-size: 11px;
+    color: rgba(125, 255, 179, 0.8);
+  }
+  .g2-hint {
+    font-size: 10px;
+    color: rgba(102, 255, 168, 0.55);
+    margin-top: 5px;
+    border-top: 1px dashed rgba(84, 255, 152, 0.25);
+    padding-top: 4px;
+  }
+  .g2-active-chip {
+    background: rgba(84, 255, 152, 0.2);
+    border: 1px solid #66ffa8;
+    color: #9effc7;
+    padding: 0 5px;
+    border-radius: 3px;
+  }
+  /* Persona table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    padding: 7px 6px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    font-weight: 600;
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--font-mono, monospace);
+  }
+  @media (max-width: 600px) {
+    .grid2, .g2-grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="stack">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Eval Gate (29 Metrics)</div>
+      <div class="kpi-val">100%</div>
+      <div class="kpi-sub">Up from 72% baseline</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Cross-Context Bleed</div>
+      <div class="kpi-val">38.2%</div>
+      <div class="kpi-sub">Down from 88.2% (-50 pts)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Engine Tick p95</div>
+      <div class="kpi-val">0.013ms</div>
+      <div class="kpi-sub">24x24 Bandit: 0.038ms</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Safety Violations</div>
+      <div class="kpi-val">0 / 240</div>
+      <div class="kpi-sub">0 leaks · 100% self-mic</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">
+      <span>5-Stage Pipeline Eval: Baseline vs. Eval-Tuned Engine</span>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--chart-3,#94a3b8);opacity:0.55"></i>Baseline (72%)</span>
+        <span><i class="dot" style="background:var(--chart-1,#22c55e)"></i>Tuned (100%)</span>
+      </div>
+    </div>
+    <div class="stage-row">
+      <div>Stage 1 · Fusion &amp; HSMM</div>
+      <div class="bar-group">
+        <div class="bar-track"><div class="bar-fill-base" style="width:67%"></div></div>
+        <div class="bar-track"><div class="bar-fill-tuned" style="width:100%"></div></div>
+      </div>
+      <div class="stage-delta">67% → 100%</div>
+    </div>
+    <div class="stage-row">
+      <div>Stage 2 · Place &amp; Routine</div>
+      <div class="bar-group">
+        <div class="bar-track"><div class="bar-fill-base" style="width:33%"></div></div>
+        <div class="bar-track"><div class="bar-fill-tuned" style="width:100%"></div></div>
+      </div>
+      <div class="stage-delta">33% → 100%</div>
+    </div>
+    <div class="stage-row">
+      <div>Stage 3 · Safety &amp; Budget</div>
+      <div class="bar-group">
+        <div class="bar-track"><div class="bar-fill-base" style="width:100%"></div></div>
+        <div class="bar-track"><div class="bar-fill-tuned" style="width:100%"></div></div>
+      </div>
+      <div class="stage-delta">100% → 100%</div>
+    </div>
+    <div class="stage-row">
+      <div>Stage 4 · 4-Persona Bandit</div>
+      <div class="bar-group">
+        <div class="bar-track"><div class="bar-fill-base" style="width:60%"></div></div>
+        <div class="bar-track"><div class="bar-fill-tuned" style="width:100%"></div></div>
+      </div>
+      <div class="stage-delta">60% → 100%</div>
+    </div>
+    <div class="stage-row">
+      <div>Stage 5 · Perf &amp; LVGL</div>
+      <div class="bar-group">
+        <div class="bar-track"><div class="bar-fill-base" style="width:100%"></div></div>
+        <div class="bar-track"><div class="bar-fill-tuned" style="width:100%"></div></div>
+      </div>
+      <div class="stage-delta">100% → 100%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">
+      <span>4-Persona 14-Day Personalization Benchmark</span>
+      <span class="pill">Mean F1 90.8% · Dismiss 46.4% → 16.8%</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Persona (14 Days Simulated)</th>
+          <th class="num">Precision</th>
+          <th class="num">Recall</th>
+          <th class="num">F1</th>
+          <th class="num">Day 1–2 Dismiss</th>
+          <th class="num">Day 5–14 Dismiss</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Commuter Music Lover</td>
+          <td class="num">86.4%</td>
+          <td class="num">100%</td>
+          <td class="num">92.7%</td>
+          <td class="num">27.3%</td>
+          <td class="num">13.6%</td>
+        </tr>
+        <tr>
+          <td>Minimalist Deep-Worker</td>
+          <td class="num">81.3%</td>
+          <td class="num">100%</td>
+          <td class="num">89.7%</td>
+          <td class="num">50.0%</td>
+          <td class="num">18.8%</td>
+        </tr>
+        <tr>
+          <td>Tokyo Traveler (EC-41 Freeze)</td>
+          <td class="num">78.3%</td>
+          <td class="num">100%</td>
+          <td class="num">87.8%</td>
+          <td class="num">75.0%</td>
+          <td class="num">21.7%</td>
+        </tr>
+        <tr>
+          <td>Hybrid Mac/G2 Creator</td>
+          <td class="num">87.0%</td>
+          <td class="num">100%</td>
+          <td class="num">93.0%</td>
+          <td class="num">33.3%</td>
+          <td class="num">13.0%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">
+      <span>Even G2 576×288 Waveguide HUD States (83ms Flicker-Free textContainerUpgrade)</span>
+      <span class="pill">4-bit Green · Black = Clear Glass</span>
+    </div>
+    <div class="g2-grid">
+      <div class="g2-lens">
+        <div class="g2-tag"><span>STATE: EPHEMERAL 3.0s</span><span>textColor: 4</span></div>
+        <div class="g2-hud-box">
+          <div class="g2-eyebrow">NOW PLAYING · WALK</div>
+          <div class="g2-title">Midnight City</div>
+          <div class="g2-detail">M83 · 4:03</div>
+          <div class="g2-hint"><span class="g2-active-chip">Ring tap: Next</span> · Scroll: More · 2x: Hide</div>
+        </div>
+      </div>
+      <div class="g2-lens">
+        <div class="g2-tag"><span>STATE: SCROLLED (+5.5s)</span><span>R1 RAIL</span></div>
+        <div class="g2-hud-box">
+          <div class="g2-eyebrow">SUGGESTED ROUTE · 94%</div>
+          <div class="g2-title">To Studio HQ · 14 min</div>
+          <div class="g2-detail">1.1 km · Northeast</div>
+          <div class="g2-hint">[Start Nav] <span class="g2-active-chip">[+ Good]</span> [- Less] [Mute]</div>
+        </div>
+      </div>
+      <div class="g2-lens">
+        <div class="g2-tag"><span>STATE: G2 → MAC DICTATION</span><span>4-MIC SELF</span></div>
+        <div class="g2-hud-box">
+          <div class="g2-eyebrow">● MIC → MACBOOK PRO &nbsp; 0:06</div>
+          <div class="g2-title">...ship the calibrated bandit weights</div>
+          <div class="g2-detail">Coworker voice filtered (EC-56)</div>
+          <div class="g2-hint">Tap: Send to Cursor · 2xTap: Cancel</div>
+        </div>
+      </div>
+      <div class="g2-lens">
+        <div class="g2-tag"><span>STATE: SILENT STANDBY</span><span>0 LIT PIXELS</span></div>
+        <div style="text-align:center;color:rgba(88,255,160,0.28);font-size:11px;padding-bottom:26px;">
+          [ content: ' ' · 100% optically transparent ]
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

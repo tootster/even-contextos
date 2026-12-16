@@ -1,0 +1,120 @@
+{
+  "card": {
+    "containerTotalNum": 6,
+    "imageObject": [
+      {
+        "containerID": 1,
+        "containerName": "tileLeft",
+        "xPosition": 0,
+        "yPosition": 0,
+        "width": 84,
+        "height": 84
+      },
+      {
+        "containerID": 3,
+        "containerName": "tileRight",
+        "xPosition": 178,
+        "yPosition": 0,
+        "width": 84,
+        "height": 84
+      }
+    ],
+    "textObject": [
+      {
+        "containerID": 2,
+        "containerName": "leftMeta",
+        "xPosition": 90,
+        "yPosition": 0,
+        "width": 82,
+        "height": 84,
+        "content": "T3 Code"
+      },
+      {
+        "containerID": 4,
+        "containerName": "rightMeta",
+        "xPosition": 268,
+        "yPosition": 0,
+        "width": 84,
+        "height": 84,
+        "content": "Live"
+      },
+      {
+        "containerID": 5,
+        "containerName": "activeDetails",
+        "xPosition": 0,
+        "yPosition": 92,
+        "width": 352,
+        "height": 84,
+        "content": "ContextOS"
+      },
+      {
+        "containerID": 6,
+        "containerName": "newsFeed",
+        "xPosition": 0,
+        "yPosition": 184,
+        "width": 352,
+        "height": 104,
+        "content": " "
+      }
+    ]
+  },
+  "expanded": {
+    "containerTotalNum": 6,
+    "imageObject": [
+      {
+        "containerID": 1,
+        "containerName": "tileLeft",
+        "xPosition": 0,
+        "yPosition": 0,
+        "width": 84,
+        "height": 84
+      },
+      {
+        "containerID": 3,
+        "containerName": "tileRight",
+        "xPosition": 212,
+        "yPosition": 0,
+        "width": 84,
+        "height": 84
+      }
+    ],
+    "textObject": [
+      {
+        "containerID": 2,
+        "containerName": "leftMeta",
+        "xPosition": 92,
+        "yPosition": 0,
+        "width": 112,
+        "height": 84,
+        "content": "T3 Code"
+      },
+      {
+        "containerID": 4,
+        "containerName": "rightMeta",
+        "xPosition": 304,
+        "yPosition": 0,
+        "width": 104,
+        "height": 84,
+        "content": "Live"
+      },
+      {
+        "containerID": 5,
+        "containerName": "wideStatus",
+        "xPosition": 416,
+        "yPosition": 0,
+        "width": 160,
+        "height": 84,
+        "content": "ContextOS"
+      },
+      {
+        "containerID": 6,
+        "containerName": "wideBody",
+        "xPosition": 0,
+        "yPosition": 92,
+        "width": 576,
+        "height": 196,
+        "content": " "
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "even-contextos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Even ContextOS — Post-app ambient context-aware operating layer for Even Realities G2, Even R1 Ring, iOS 26, and Mac/PC Continuity.",
+  "workspaces": [
+    "packages/core",
+    "packages/evals",
+    "packages/relay",
+    "packages/g2-hud-plugin",
+    "packages/desktop-agent",
+    "packages/studio-simulator"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@contextos/core && npm run build --workspace=@contextos/evals && npm run build --workspace=@contextos/relay && npm run build --workspace=@contextos/g2-hud-plugin && npm run build --workspace=@contextos/desktop-agent && npm run build --workspace=@contextos/studio-simulator",
+    "test": "npm run test --workspace=@contextos/core && npm run test --workspace=@contextos/evals && npm run test --workspace=@contextos/relay",
+    "eval": "npm run eval --workspace=@contextos/evals",
+    "pack:ehpk": "node scripts/pack.mjs",
+    "pack:ehpk:personal": "node scripts/pack.mjs --personal",
+    "dev:relay": "npm run dev --workspace=@contextos/relay",
+    "dev:plugin": "npm run dev --workspace=@contextos/g2-hud-plugin",
+    "dev:studio": "npm run dev --workspace=@contextos/studio-simulator",
+    "dev:desktop": "npm run dev --workspace=@contextos/desktop-agent"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "layout": "layout.json",
+  "config": {},
+  "interval": {
+    "seconds": 60
+  },
+  "data": {
+    "interval": 60,
+    "endpoint": "https://your-relay.example.com/api/widget/data",
+    "request": {
+      "method": "GET",
+      "url": "https://your-relay.example.com/api/widget/data"
+    },
+    "responseMap": {
+      "tileLeft": "$.tileLeft",
+      "leftMeta": "$.leftMeta",
+      "tileRight": "$.tileRight",
+      "rightMeta": "$.rightMeta",
+      "activeDetails": "$.activeDetails",
+      "newsFeed": "$.newsFeed",
+      "wideStatus": "$.wideStatus",
+      "wideBody": "$.wideBody"
+    }
+  },
+  "notify": {
+    "interval": 60,
+    "endpoint": "https://your-relay.example.com/api/widget/notify"
+  },
+  "defaultData": {
+    "config": {},
+    "response": {
+      "tileLeft": "iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAAAAAA5AE8dAAABYElEQVR42u3ZWxLCMAgFUDbJFtz/DnCs9qXhckHUUcuvcowzIYFWZAobxKkQsoZZF7qyZiZNsaiN5qK2mrPaa17UfnNSD/RAmbBWVK8xHzQNqC6xOcCeQ1WHKEwKUFUXBWkQVYWom4hQDVFLo1tuv7Mi1UU98cFNoJDcswXULy+I7u7qOxNXraeOUcr01SFKmq6KUObcolHedNR3oRlzrLoovS0pVEuoMWiigKroNunBJVAtohajkkCliHo/8FeodyZ/BtUyaoWVgo4k/vtgOd+A4ibv91BzWyernFJSROVTKD9bUXeUlFChUKsvdNihZFS67XkJmlATrSQ7g6b6U1ZNddKkChqhISrxAAq+EaJWmKM8NJjpok8dFIyg4WwKUOehKjFFI1SKJkYDFmRBFLAwJ0AdNsgI0eg6qaLJJ2gpVA7059B2ddrIp171Vh2t6lJxjeqmimuvs8Ljqwu9amd2BhTdcMnpCwAAAABJRU5ErkJggg==",
+      "leftMeta": "2 active\n1 done\nT3 Code",
+      "tileRight": "iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAAAAAA5AE8dAAAAoUlEQVR42u3ZQQ5AMBSE4d7/KK7gcCOKthKepqYSr/OvxOJbqYkIIYaL5oZCDmChmQUQSCWVaCaVah4q11xVvhlVoUKFGpUvxKFQ3DQCCrPP0dNW90ZRkVcU1Qn1hw7+8L9dUxfoFLOvvaKNolAXqM5+eqvad7yiLaLQ/6BAhxMlVKhQoUJpKF2NyzBz1X1uqGqaMKJazGLb76zHL2sWumkLyRlo3p3x7zQAAAAASUVORK5CYII=",
+      "rightMeta": "22°\nRain 18m\n82%",
+      "activeDetails": "Loading active context...",
+      "newsFeed": "News, RSS & X syncing...",
+      "wideStatus": "ContextOS · Live",
+      "wideBody": "Loading context & feeds..."
+    }
+  },
+  "bindings": {
+    "tileLeft": {
+      "from": "data.tileLeft"
+    },
+    "leftMeta": {
+      "from": "data.leftMeta"
+    },
+    "tileRight": {
+      "from": "data.tileRight"
+    },
+    "rightMeta": {
+      "from": "data.rightMeta"
+    },
+    "activeDetails": {
+      "from": "data.activeDetails"
+    },
+    "newsFeed": {
+      "from": "data.newsFeed"
+    },
+    "wideStatus": {
+      "from": "data.wideStatus"
+    },
+    "wideBody": {
+      "from": "data.wideBody"
+    }
+  }
+}

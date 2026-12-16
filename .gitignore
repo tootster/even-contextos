@@ -1,0 +1,15 @@
+.forensics/
+.private/
+.env*.local
+node_modules/
+dist/
+build/
+*.ehpk
+*.tgz
+*.log
+.DS_Store
+state.json
+connectors.json
+t3-credential.json
+packages/ios-companion/build/
+packages/ios-companion/*.xcodeproj/xcuserdata/

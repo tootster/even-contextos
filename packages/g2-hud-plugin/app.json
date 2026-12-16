@@ -1,0 +1,30 @@
+{
+  "package_id": "io.github.tootster.contextos",
+  "edition": "202601",
+  "name": "ContextOS",
+  "version": "2.3.0",
+  "min_app_version": "2.5.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Sync incoming texts, music Now Playing, calendar, weather, desktop continuity, and native Dashboard widget updates with your ContextOS Relay.",
+      "whitelist": [
+        "https://*.ts.net",
+        "wss://*.ts.net"
+      ]
+    },
+    {
+      "name": "location",
+      "desc": "Provide walk, commute, weather, and place-arrival context when running standalone on G2."
+    },
+    {
+      "name": "g2-microphone",
+      "desc": "Answer incoming text messages hands-free and dictate directly to your Mac using the G2 4-mic array."
+    }
+  ],
+  "supported_languages": [
+    "en"
+  ]
+}

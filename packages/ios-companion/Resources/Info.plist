@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Even ContextOS</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.contextos.spotify</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>contextos-spotify</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>systemBackground</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>bluetooth-central</string>
+		<string>fetch</string>
+		<string>processing</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.contextos.companion.dailyDecay</string>
+		<string>com.contextos.companion.contextRefresh</string>
+	</array>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Even ContextOS learns your Home, Work, and commute routines locally on device to deliver proactive walking navigation and timely glanceable cards on your Even G2 glasses even while your phone is locked.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Even ContextOS uses your location to recognize places, check hyperlocal rain shifts, and compute walking directions for your Even G2 glasses.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Even ContextOS uses CoreMotion activity, cadence, and barometric altitude changes to detect walking, driving safety locks, and elevator transitions with zero cloud tracking.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Even ContextOS reads upcoming meetings locally to prepare concise Even G2 meeting briefs and avoid interrupting you during active meetings.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Even ContextOS surfaces due reminders on your Even G2 glasses at natural breakpoints.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Even ContextOS detects Apple Music playback and lets you skip, pause, or play tracks directly from your Even R1 Ring and G2 glasses.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Even ContextOS reads Even R1 Ring sleep, heart rate, HRV, SpO2, and step summaries synced to Apple Health when your iPhone is unlocked to adapt your daily readiness context.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Even ContextOS optionally connects directly to Even G2 glasses and R1 Ring in Sovereign Mode and detects nearby paired Mac/PC Continuity hosts.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Even ContextOS uses audio capture for ambient song identification and voice dictation handoff to your paired Mac or PC.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Even ContextOS discovers your paired Mac or PC over Bonjour on local Wi-Fi for low-latency Continuity presence, media handoff, and G2 mic dictation.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_contextos._tcp</string>
+	</array>
+</dict>
+</plist>

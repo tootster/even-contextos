@@ -1,0 +1,19 @@
+{
+  "name": "@contextos/evals",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "eval": "node dist/cli.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@contextos/core": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
